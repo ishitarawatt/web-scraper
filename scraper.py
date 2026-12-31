@@ -8,7 +8,9 @@ URL = "https://books.toscrape.com/catalogue/page-{}.html"
 products = []
 
 for page in range(1, 4):
-    response = requests.get(URL.format(page))
+    response = requests.get(URL.format(page), timeout=10)
+    response.raise_for_status()
+    response.encoding = "utf-8"  # the site does not say its encoding, and a wrong guess breaks the £ sign
     soup = BeautifulSoup(response.text, "html.parser")
 
     books = soup.select(".product_pod")
